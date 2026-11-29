@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Image check (developer tool)</title>
+  <style>
+    body{font:15px system-ui,sans-serif;margin:20px;max-width:1100px}
+    table{border-collapse:collapse;width:100%}
+    td,th{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:middle;word-break:break-all}
+    .ok{color:#117a3d;font-weight:600}.bad{color:#b00020;font-weight:600}
+    img{width:90px;height:60px;object-fit:cover;display:block}
+  </style>
+</head>
+<body>
+  <h1>Image check</h1>
+  <p>Developer tool. Tests every image on index.html: first the local file, then the remote link. Open it through Live Server or GitHub Pages, not by double-clicking.</p>
+  <p id="summary">Running...</p>
+  <table>
+    <thead><tr><th>#</th><th>Local file</th><th>Local</th><th>Remote link</th><th>Remote</th><th>Preview</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+<script>
+function probe(url) {
+  return new Promise(function (resolve) {
+    var img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    var timer = setTimeout(function () { resolve({ ok: false, note: 'timeout' }); }, 15000);
+    img.onload = function () { clearTimeout(timer); resolve({ ok: true, note: img.naturalWidth + 'x' + img.naturalHeight, img: img }); };
+    img.onerror = function () { clearTimeout(timer); resolve({ ok: false, note: 'failed' }); };
+    img.src = url;
+  });
+}
+function cell(row, text, cls) {
+  var td = document.createElement('td');
+  td.textContent = text;
+  if (cls) td.className = cls;
+  row.appendChild(td);
+  return td;
+}
+fetch('index.html').then(function (response) {
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.text();
+}).then(function (html) {
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var images = Array.from(doc.querySelectorAll('img'));
+  var tbody = document.getElementById('rows'), localOk = 0, remoteOk = 0;
+  return images.reduce(function (chain, image, index) {
+    return chain.then(function () {
+      var localUrl = image.getAttribute('src'), remoteUrl = image.getAttribute('data-remote') || '';
+      return Promise.all([probe(localUrl), remoteUrl ? probe(remoteUrl) : Promise.resolve({ ok: false, note: 'no link' })]).then(function (r) {
+        var row = document.createElement('tr');
+        cell(row, index + 1); cell(row, localUrl);
+        cell(row, r[0].ok ? 'OK ' + r[0].note : r[0].note, r[0].ok ? 'ok' : 'bad');
+        cell(row, remoteUrl);
+        cell(row, r[1].ok ? 'OK ' + r[1].note : r[1].note, r[1].ok ? 'ok' : 'bad');
+        var preview = document.createElement('td'), shown = r[0].ok ? r[0].img : (r[1].ok ? r[1].img : null);
+        if (shown) { shown.alt = ''; preview.appendChild(shown); } else { preview.textContent = 'none'; }
+        row.appendChild(preview); tbody.appendChild(row);
+        if (r[0].ok) localOk++; if (r[1].ok) remoteOk++;
+        document.getElementById('summary').textContent = 'Checked ' + (index + 1) + ' of ' + images.length + '. Local OK: ' + localOk + '. Remote OK: ' + remoteOk + '.';
+      });
+    });
+  }, Promise.resolve());
+}).catch(function (error) {
+  document.getElementById('summary').textContent = 'Could not read index.html (' + error.message + '). Open this page through Live Server or GitHub Pages.';
+});
+</script>
+</body>
+</html>
