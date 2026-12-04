@@ -26,13 +26,13 @@ t('S1', 'SEO', 'Canonical URL, sitemap.xml and robots.txt present and consistent
 const fict = (html.match(/class="badge-fictional">Fictional profile</g) || []).length;
 t('C1', 'Content', 'Fictional labelling: banner, 4 doctor badges, hero note, footer disclaimer', /demo-banner/.test(html) && fict === 4 && /hero-note/.test(html) && /footer-disclaimer/.test(html), fict + ' doctor badges');
 // images
-const remote = imgs.filter(i => /data-remote="https:/.test(i) && /src="images\//.test(i)).length;
-t('I1', 'Images', 'Each image has a local path plus remote fallback', remote === imgs.length, remote + '/' + imgs.length);
-const present = imgs.filter(i => fs.existsSync(path.join(root, i.match(/src="([^"]+)"/)[1]))).length;
-t('I2', 'Images', 'Licensed LOCAL image files present', present === imgs.length, present + '/' + imgs.length + ' local files present; site is using remote Unsplash fallback. Licences/photographers unverified.', present === imgs.length ? 'Pass' : 'OPEN');
+const unsplash = imgs.filter(i => /src="https:\/\/images\.unsplash\.com\//.test(i)).length;
+t('I1', 'Images', 'Each image uses an Unsplash image link as its source', unsplash === imgs.length, unsplash + '/' + imgs.length);
+const credits = fs.readFileSync(path.join(root, 'IMAGE-CREDITS.md'), 'utf8');
+const toRecord = (credits.match(/\| to record \|/g) || []).length;
+t('I2', 'Images', 'Photographer and source page recorded for each Unsplash image in IMAGE-CREDITS.md', toRecord === 0, (imgs.length - toRecord) + '/' + imgs.length + ' recorded. Licence and photographer details still to be verified.', toRecord === 0 ? 'Pass' : 'OPEN');
 { const w = load('index.html'), img = w.document.querySelector('img');
-  img.dispatchEvent(new w.Event('error')); const s1 = img.src === img.getAttribute('data-remote');
-  img.dispatchEvent(new w.Event('error')); t('I3', 'Images', 'Error fallback chain: local -> remote -> placeholder', s1 && img.src.startsWith('data:image/svg'), 'remote step ' + s1 + ', placeholder step ' + img.src.startsWith('data:')); }
+  img.dispatchEvent(new w.Event('error')); t('I3', 'Images', 'Error fallback: a failed image is replaced by the placeholder', img.src.startsWith('data:image/svg') && img.classList.contains('image-missing'), 'placeholder shown: ' + img.src.startsWith('data:image/svg')); }
 
 const w = load('index.html'), $ = i => w.document.getElementById(i), sub = f => f.dispatchEvent(new w.Event('submit', { cancelable: true }));
 const set = o => Object.entries(o).forEach(([k, v]) => $(k).value = v);

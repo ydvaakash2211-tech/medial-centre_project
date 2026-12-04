@@ -16,31 +16,31 @@ Automated tests ran in Node + jsdom (a simulated DOM, not a real browser). Full 
 | T07 | Functionality | Newsletter form valid/invalid | Errors / "not subscribed" message | As expected | Pass (automated) | TEST-LOG F7-F9 |
 | T08 | Functionality | Login demo validation | Both errors on bad input | As expected | Pass (automated) | TEST-LOG F10 |
 | T09 | Navigation | In-page links resolve to IDs | No missing targets | None missing | Pass (automated) | TEST-LOG H2 |
-| T10 | Navigation | Smooth scrolling and active anchors in browser | Page scrolls to each section | | Pending | Manual |
-| T11 | Accessibility | Popup focus, trap, Escape, focus return | As specified | As expected in simulation | Pass (automated); real keyboard test Pending | TEST-LOG A1-A4 |
-| T12 | Accessibility | Drawer open/close focus | Focus moves in, returns on close | As expected in simulation | Pass (automated); real keyboard test Pending | TEST-LOG N1, N2 |
-| T13 | Accessibility | Closed drawer not reachable by Tab | Links skipped when closed | | Pending | Manual (Tab through page at mobile width) |
-| T14 | Accessibility | Screen reader pass (NVDA/VoiceOver) | Labels and messages announced | | Pending | Manual |
-| T15 | Accessibility | Colour contrast audit | WCAG AA ratios | | Pending | Lighthouse or WebAIM checker |
+| T10 | Navigation | Smooth scrolling and active anchors in browser | Page scrolls to each section | Navigation links tested in Chrome; sections scrolled correctly (user-reported) | Pass (manual, user-reported) | Screenshots to attach |
+| T11 | Accessibility | Popup focus, trap, Escape, focus return | As specified | Passed in simulation; real keyboard testing incomplete | Partial | TEST-LOG A1-A4 |
+| T12 | Accessibility | Drawer open/close focus | Focus moves in, returns on close | Open, close and focus return passed in simulation; full real keyboard focus testing incomplete | Partial | TEST-LOG N1, N2 |
+| T13 | Accessibility | Closed drawer not reachable by Tab | Links skipped when closed | Hidden drawer links were skipped at 375px (user-reported) | Pass (manual, user-reported) | Notes or screenshot to attach |
+| T14 | Accessibility | Screen reader pass | Labels and messages announced | Narrator announced navigation links, button names, form labels and validation messages (user-reported; version not recorded) | Pass (manual, user-reported) | Notes to attach |
+| T15 | Accessibility | Colour contrast audit | WCAG AA ratios | Four colour combinations checked with WebAIM, all passed AA (user-reported); complete audit still required | Partial | WebAIM results to attach |
 | T16 | Accessibility | Every image has alt text | 17/17 | 17/17 | Pass (automated) | TEST-LOG H3 |
-| T17 | Responsiveness | Layout at 320px | No horizontal scroll or overlap | | Pending | Screenshot docs/screenshots/320.png |
-| T18 | Responsiveness | Layout at 375px | Same | | Pending | docs/screenshots/375.png |
-| T19 | Responsiveness | Layout at 768px | Same | | Pending | docs/screenshots/768.png |
-| T20 | Responsiveness | Layout at 1024px (header breakpoint) | Same | | Pending | docs/screenshots/1024.png |
-| T21 | Responsiveness | Layout at 1366px | Same | | Pending | docs/screenshots/1366.png |
-| T22 | Compatibility | Chrome, Firefox, Edge, Safari | Same behaviour | | Pending | Manual |
+| T17 | Responsiveness | Layout at 320px | No horizontal scroll or overlap | No horizontal scrolling or overlapping content reported (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
+| T18 | Responsiveness | Layout at 375px | Same | No horizontal scrolling or overlapping content reported (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
+| T19 | Responsiveness | Layout at 768px | Same | No horizontal scrolling or overlapping content reported (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
+| T20 | Responsiveness | Layout at 1024px (header breakpoint) | Same | No horizontal scrolling or overlapping content reported (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
+| T21 | Responsiveness | Layout at 1366px | Same | No horizontal scrolling or overlapping content reported (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
+| T22 | Compatibility | Chrome, Firefox, Edge, Safari | Same behaviour | Checked in Edge, Firefox and Safari; Chrome used for other manual tests; versions not recorded (user-reported) | Pass (user-reported); version details missing | Versions to record |
 | T23 | Performance | File sizes | Small static files | HTML 21.5 kB, CSS 11.3 kB, JS 12.1 kB (decimal kB) | Measured | wc -c |
-| T24 | Performance | Lighthouse performance score | Record the real score | Performance 78, Accessibility 100, Best Practices 96, SEO 100 (reported by the learner; attach the report) | Measured; performance below the 80+ target (NFR-03) | Lighthouse report |
-| T25 | Performance | Images load (local or remote) | 17/17 load | | Pending | Open image-check.html (Live Server or GitHub Pages) and screenshot the result table |
+| T24 | Performance | Lighthouse scores | Record the real scores | Accessibility 100, Best Practices 96, SEO 100. Performance recorded as both 78 and 99 in the learner's log: CONFIRM from the report | To confirm | Lighthouse report |
+| T25 | Performance | Images load from Unsplash links | 17/17 load | All 17 loaded in image-check.html (user-reported; checked before the images were switched to direct Unsplash links, so re-run) | Pass (user-reported); re-run needed | image-check.html screenshot |
 | T26 | Privacy | No data sent or stored by scripts | No network or storage calls; no form actions | None found | Pass (static code search) | grep of script.js and HTML |
-| T27 | Privacy | Demonstration notices on all four forms | Notice present | Present in code | Pass (static) | index.html, LoginForm.html |
-| T28 | Reliability | Image fallback chain | local, then remote, then placeholder | As expected | Pass (automated) | TEST-LOG I3 |
-| T29 | Reliability | Licensed local images present | 17/17 | 0/17 | Open | TEST-LOG I2, IMAGE-CREDITS.md |
+| T27 | Privacy | Demonstration notices on all four forms | Notice present | Confirmed on contact, appointment, newsletter and login forms (user-reported; also present in code) | Pass (manual, user-reported) | Screenshots to attach |
+| T28 | Reliability | Image fallback placeholder | Placeholder shown if an image fails | As expected | Pass (automated) | TEST-LOG I3 |
+| T29 | Reliability | Photographer and source records for the Unsplash images | 17/17 recorded | 0/17 recorded | Open | IMAGE-CREDITS.md |
 | T30 | Content/SEO | Title, description, one h1, no duplicate IDs | Present | Present | Pass (automated) | TEST-LOG H1, H4 |
-| T31 | Content/SEO | Fictional content labelled | Labels present | Present | Pass (automated) | TEST-LOG C1 |
+| T31 | Content/SEO | Fictional content labelled | Labels present | Present (also confirmed by the learner) | Pass (automated) | TEST-LOG C1 |
 | T33 | Content/SEO | Canonical, sitemap.xml, robots.txt in project files | Present and consistent | Present (local files only) | Pass (automated) | TEST-LOG S1 |
-| T34 | Content/SEO | After upload: live sitemap.xml and robots.txt load on GitHub Pages | Both URLs open | | Pending | Open the URLs in a browser |
-| T32 | Usability | 3 to 5 users complete: book a visit, send message, find FAQ | Tasks completed without help | | Pending | Record users and observations |
+| T34 | Content/SEO | Live sitemap.xml and robots.txt load | Both URLs open | Both live URLs opened without a 404 error (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
+| T32 | Usability | Four users: book a visit, send a message, find FAQ | Tasks completed without help | Four participants reportedly completed the three tasks (user-reported) | Pass (manual, user-reported) | Keep participant notes (no private data) |
 
 ## Defect log
 Defects found in the previous version of this project by code review, with fixes and retest status.
@@ -52,11 +52,11 @@ Defects found in the previous version of this project by code review, with fixes
 | DEF-03 | Newsletter was not a form, had no label and claimed a subscription | Proper form, label, field error, honest message | Pass (T07) |
 | DEF-04 | Date validation used UTC, wrong near midnight outside UTC | Uses local date | Pass in simulated clock (T05) |
 | DEF-05 | Popup had no focus management, trap or focus return | Added | Pass in simulation (T11); real keyboard test Pending |
-| DEF-06 | Closed mobile drawer stayed in the tab order | CSS visibility hidden when closed | Pending (T13) |
+| DEF-06 | Closed mobile drawer stayed in the tab order | CSS visibility hidden when closed | Pass at 375px (T13, user-reported) |
 | DEF-07 | Field errors not linked to inputs | aria-invalid and aria-describedby | Pass (T01) |
 | DEF-08 | Fictional content not labelled everywhere | Badges, notes, footer disclaimer | Pass (T31) |
-| DEF-09 | Images only from remote links, no licence register | Local-first fallback chain and IMAGE-CREDITS.md | Partly fixed; local files Open (T29) |
-| DEF-10 | Header could crowd between 901 and 1024px (suspected from code) | Breakpoint moved to 1024px | Pending (T20) |
+| DEF-09 | Images only from remote links, no licence register | Unsplash links kept as the default source; IMAGE-CREDITS.md register created; fallback placeholder added | Partly fixed; photographer and source records Open (T29) |
+| DEF-10 | Header could crowd between 901 and 1024px (suspected from code) | Breakpoint moved to 1024px | Pass at 1024px only (T20, user-reported); 901 to 1023px not tested |
 | DEF-11 | Image alt text and gallery photos did not match what the photos actually show (found by comparing the PDF screenshots) | Alt text rewritten to describe each photo; gallery photos re-assigned to matching captions | Alt text Pass (T16). Poor-fit photos still OPEN: see IMAGE-CREDITS.md |
 
 ## Remaining limitations (for AC4.4)

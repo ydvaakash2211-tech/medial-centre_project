@@ -3,8 +3,8 @@
 2. File > Open Folder > select this folder.
 3. Right-click index.html > "Open with Live Server".
 No Live Server? Double-click index.html; it still works.
-Photos: local files in /images are tried first, then Unsplash links as a fallback. See IMAGE-CREDITS.md.
-Image problems? Open image-check.html through Live Server: it shows which local files and which Unsplash links load.
+Photos: loaded from Unsplash links in index.html. Sources and photographers are tracked in IMAGE-CREDITS.md.
+Image problems? Open image-check.html through Live Server: it shows which image addresses load.
 Tests: install jsdom elsewhere, then run: NODE_PATH=path/to/node_modules node tests/run-tests.js (results in tests/TEST-LOG.md).
 
 ## Deploying to GitHub Pages

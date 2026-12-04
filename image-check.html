@@ -15,10 +15,10 @@
 </head>
 <body>
   <h1>Image check</h1>
-  <p>Developer tool. Tests every image on index.html: first the local file, then the remote link. Open it through Live Server or GitHub Pages, not by double-clicking.</p>
+  <p>Developer tool. Tests every image on index.html: the image address used by the page. Open it through Live Server or GitHub Pages, not by double-clicking.</p>
   <p id="summary">Running...</p>
   <table>
-    <thead><tr><th>#</th><th>Local file</th><th>Local</th><th>Remote link</th><th>Remote</th><th>Preview</th></tr></thead>
+    <thead><tr><th>#</th><th>Image address (from index.html)</th><th>Result</th><th>Preview</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 <script>
@@ -45,21 +45,19 @@ fetch('index.html').then(function (response) {
 }).then(function (html) {
   var doc = new DOMParser().parseFromString(html, 'text/html');
   var images = Array.from(doc.querySelectorAll('img'));
-  var tbody = document.getElementById('rows'), localOk = 0, remoteOk = 0;
+  var tbody = document.getElementById('rows'), ok = 0;
   return images.reduce(function (chain, image, index) {
     return chain.then(function () {
-      var localUrl = image.getAttribute('src'), remoteUrl = image.getAttribute('data-remote') || '';
-      return Promise.all([probe(localUrl), remoteUrl ? probe(remoteUrl) : Promise.resolve({ ok: false, note: 'no link' })]).then(function (r) {
+      var url = image.getAttribute('src');
+      return probe(url).then(function (r) {
         var row = document.createElement('tr');
-        cell(row, index + 1); cell(row, localUrl);
-        cell(row, r[0].ok ? 'OK ' + r[0].note : r[0].note, r[0].ok ? 'ok' : 'bad');
-        cell(row, remoteUrl);
-        cell(row, r[1].ok ? 'OK ' + r[1].note : r[1].note, r[1].ok ? 'ok' : 'bad');
-        var preview = document.createElement('td'), shown = r[0].ok ? r[0].img : (r[1].ok ? r[1].img : null);
-        if (shown) { shown.alt = ''; preview.appendChild(shown); } else { preview.textContent = 'none'; }
+        cell(row, index + 1); cell(row, url);
+        cell(row, r.ok ? 'OK ' + r.note : r.note, r.ok ? 'ok' : 'bad');
+        var preview = document.createElement('td');
+        if (r.ok) { r.img.alt = ''; preview.appendChild(r.img); } else { preview.textContent = 'none'; }
         row.appendChild(preview); tbody.appendChild(row);
-        if (r[0].ok) localOk++; if (r[1].ok) remoteOk++;
-        document.getElementById('summary').textContent = 'Checked ' + (index + 1) + ' of ' + images.length + '. Local OK: ' + localOk + '. Remote OK: ' + remoteOk + '.';
+        if (r.ok) ok++;
+        document.getElementById('summary').textContent = 'Checked ' + (index + 1) + ' of ' + images.length + '. Loaded OK: ' + ok + '.';
       });
     });
   }, Promise.resolve());

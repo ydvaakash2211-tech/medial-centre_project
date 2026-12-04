@@ -215,27 +215,23 @@ if (loginForm) {
   });
 }
 
-/* ---------- Image fallback: local file -> remote link -> labelled placeholder ---------- */
-function makePlaceholder(fileName) {
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="#eaf3f4"/>' +
-    '<text x="50%" y="46%" fill="#53626f" font-family="sans-serif" font-size="22" text-anchor="middle">Photo unavailable</text>' +
-    '<text x="50%" y="56%" fill="#53626f" font-family="sans-serif" font-size="16" text-anchor="middle">Add ' + fileName + '</text></svg>');
-}
+/* ---------- Image fallback: if an image fails to load, show a labelled placeholder ---------- */
+var IMAGE_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="#eaf3f4"/>' +
+  '<text x="50%" y="50%" fill="#53626f" font-family="sans-serif" font-size="22" text-anchor="middle">Photo unavailable</text></svg>');
 function handleImageFailure(image) {
-  if (!image.dataset.localSrc) image.dataset.localSrc = image.getAttribute('src');
-  var remoteUrl = image.getAttribute('data-remote');
-  if (remoteUrl && !image.dataset.triedRemote) { image.dataset.triedRemote = 'true'; image.src = remoteUrl; return; }
-  if (!image.dataset.failed) { image.dataset.failed = 'true'; image.classList.add('image-missing'); image.src = makePlaceholder(image.dataset.localSrc); }
+  if (image.dataset.failed) return;
+  image.dataset.failed = 'true';
+  image.classList.add('image-missing');
+  image.src = IMAGE_PLACEHOLDER;
 }
 document.addEventListener('error', function (event) {
   if (event.target.tagName === 'IMG') handleImageFailure(event.target);
 }, true);
 /* An image can fail BEFORE this script runs, and that error event is then missed.
-   Once the page has loaded, rescue any image that already failed. */
+   Once the page has loaded, rescue any non-lazy image that already failed. */
 window.addEventListener('load', function () {
   document.querySelectorAll('img').forEach(function (image) {
-    /* skip lazy images: browsers may report them as 'complete' before they have started loading */
     if (image.getAttribute('loading') !== 'lazy' && image.complete && image.naturalWidth === 0 && !image.dataset.failed) handleImageFailure(image);
   });
 });

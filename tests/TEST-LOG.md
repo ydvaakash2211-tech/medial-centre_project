@@ -1,6 +1,6 @@
 # Test log
 
-Run date: 2026-11-29. Environment: Node + jsdom (simulated DOM, not a real browser). Record who ran this and on which machine. TZ for tests: America/New_York.
+Run date: 2026-12-04. Environment: Node + jsdom (simulated DOM, not a real browser). Record who ran this and on which machine. TZ for tests: America/New_York.
 
 ## Automated results
 
@@ -13,9 +13,9 @@ Run date: 2026-11-29. Environment: Node + jsdom (simulated DOM, not a real brows
 | H5 | Files | Linked CSS/JS/login files exist | Pass | ok |
 | S1 | SEO | Canonical URL, sitemap.xml and robots.txt present and consistent | Pass | files checked locally; NOT verified on the live site |
 | C1 | Content | Fictional labelling: banner, 4 doctor badges, hero note, footer disclaimer | Pass | 4 doctor badges |
-| I1 | Images | Each image has a local path plus remote fallback | Pass | 17/17 |
-| I2 | Images | Licensed LOCAL image files present | OPEN | 0/17 local files present; site is using remote Unsplash fallback. Licences/photographers unverified. |
-| I3 | Images | Error fallback chain: local -> remote -> placeholder | Pass | remote step true, placeholder step true |
+| I1 | Images | Each image uses an Unsplash image link as its source | Pass | 17/17 |
+| I2 | Images | Photographer and source page recorded for each Unsplash image in IMAGE-CREDITS.md | OPEN | 0/17 recorded. Licence and photographer details still to be verified. |
+| I3 | Images | Error fallback: a failed image is replaced by the placeholder | Pass | placeholder shown: true |
 | F1 | Forms | Contact: empty submit shows errors and focuses first invalid field | Pass | active=contactName |
 | F2 | Forms | Contact: success message is not misleading (says NOT sent) | Pass | Demonstration only: your message passed validation but was NOT sent, and nobody will reply. |
 | F3 | Forms | Appointment: invalid phone rejected | Pass | Enter an 8-digit Maltese number, e.g. 9912 3456. |
