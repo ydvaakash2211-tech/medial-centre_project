@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malta International Medical Centre | Demonstration Healthcare Website</title>
+  <meta name="description" content="Fictional demonstration website for a Malta-based medical centre: specialists, services, appointment and contact forms. Student project; not a real hospital.">
+  <link rel="canonical" href="https://ydvaakash2211-tech.github.io/medial-centre_project/">
+  <meta name="theme-color" content="#0a2f4f">
+  <meta property="og:url" content="https://ydvaakash2211-tech.github.io/medial-centre_project/">
+  <meta property="og:title" content="Malta International Medical Centre (Demo)">
+  <meta property="og:description" content="Student demonstration healthcare website built with HTML, CSS and JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="demo-banner">Demonstration website. Doctors, phone numbers, emails and the address are fictional.</p>
+
+<a class="skip-link" href="#top">Skip to main content</a>
+<header class="site-header">
+  <a href="#top" class="brand"><span class="brand-mark"><i class="fas fa-cross"></i></span>
+    <span class="brand-name">Malta International<small>Medical Centre</small></span></a>
+  <nav class="main-menu" aria-label="Main navigation">
+    <a href="#about">About</a><a href="#specialists">Specialists</a><a href="#services">Services</a>
+    <a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <a href="LoginForm.html" class="link-login">Patient login</a>
+    <a href="#appointment" class="btn btn-red">Book a visit</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+  <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <a href="#about">About</a><a href="#specialists">Specialists</a><a href="#services">Services</a>
+  <a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  <a href="LoginForm.html">Patient login</a>
+  <a href="#appointment" class="btn btn-red">Book a visit</a>
+</aside>
+
+<main id="top" tabindex="-1">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Specialist care, on the island you call home or visit.</h1>
+      <p>Malta International Medical Centre brings consultants, diagnostics and day-surgery together in Sliema, with English, Maltese and Italian spoken at every desk.</p>
+      <div class="hero-buttons">
+        <a href="#appointment" class="btn btn-red">Book a visit</a>
+        <button type="button" class="btn btn-outline" id="openInfoModal">Visitor information</button>
+      </div>
+      <p class="hero-note">Fictional centre created for a web development assignment. Not a real healthcare provider.</p>
+    </div>
+    <div class="hero-photo">
+      <img decoding="async" referrerpolicy="no-referrer" src="images/hero-hospital-entrance.jpg" data-remote="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=80" width="1400" height="1000" fetchpriority="high"
+           alt="Glass and concrete hospital building seen through tree branches">
+      <ul class="hero-facts">
+        <li><strong>24 hours</strong> urgent care desk</li>
+        <li><strong>18</strong> consultants (demo)</li>
+        <li><strong>Since 2009</strong> in Sliema</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>A medical centre built for residents and visitors</h2>
+    <p class="lead">We offer clear pricing, same-week specialist appointments and reports you can take home to your own doctor.</p>
+    <div class="grid grid-4">
+      <article class="panel"><i class="fas fa-bullseye"></i><h3>Our mission</h3><p>Make good specialist care easy to reach for everyone in Malta and Gozo.</p></article>
+      <article class="panel"><i class="fas fa-language"></i><h3>Your language</h3><p>Staff speak English, Maltese, Italian and Arabic. Interpreters are available on request.</p></article>
+      <article class="panel"><i class="fas fa-passport"></i><h3>Visitor friendly</h3><p>We provide reports and invoices that travel insurers and EU health schemes accept.</p></article>
+      <article class="panel"><i class="fas fa-shield-heart"></i><h3>Safe practice</h3><p>Clinical audits twice a year and a published infection-control policy.</p></article>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="specialists">
+    <h2>Meet the specialists</h2>
+    <p class="lead">Fictional profiles for demonstration only. Portraits are stock photographs of models and do not show the named doctors.</p>
+    <div class="grid grid-4">
+      <article class="doctor"><img decoding="async" referrerpolicy="no-referrer" class="doctor-photo" src="images/doctor-camilleri.jpg" data-remote="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" width="600" height="700" loading="lazy" alt="Portrait of a woman in a white coat standing outdoors (stock photo, not Dr. Maria Camilleri)"><span class="badge-fictional">Fictional profile</span><h3>Dr. Maria Camilleri</h3><p class="role">Cardiology</p><p>Heart-rhythm clinic and preventive cardiology.</p><p class="fee">Consultation: &euro;70</p><a href="#appointment" class="btn btn-small js-book-doctor" data-doctor="Dr. Maria Camilleri, Cardiology">Book</a></article>
+      <article class="doctor"><img decoding="async" referrerpolicy="no-referrer" class="doctor-photo" src="images/doctor-borg.jpg" data-remote="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" width="600" height="700" loading="lazy" alt="Portrait of a bearded man in a white coat with a stethoscope and arms crossed (stock photo, not Dr. Joseph Borg)"><span class="badge-fictional">Fictional profile</span><h3>Dr. Joseph Borg</h3><p class="role">Neurology</p><p>Headache, epilepsy and movement disorders.</p><p class="fee">Consultation: &euro;80</p><a href="#appointment" class="btn btn-small js-book-doctor" data-doctor="Dr. Joseph Borg, Neurology">Book</a></article>
+      <article class="doctor"><img decoding="async" referrerpolicy="no-referrer" class="doctor-photo" src="images/doctor-vella.jpg" data-remote="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" width="600" height="700" loading="lazy" alt="Portrait of a smiling woman in teal scrubs with arms crossed (stock photo, not Dr. Anna Vella)"><span class="badge-fictional">Fictional profile</span><h3>Dr. Anna Vella</h3><p class="role">Orthopaedics</p><p>Sports injuries, joint replacement and rehabilitation.</p><p class="fee">Consultation: &euro;65</p><a href="#appointment" class="btn btn-small js-book-doctor" data-doctor="Dr. Anna Vella, Orthopaedics">Book</a></article>
+      <article class="doctor"><img decoding="async" referrerpolicy="no-referrer" class="doctor-photo" src="images/doctor-farrugia.jpg" data-remote="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" width="600" height="700" loading="lazy" alt="Person in a white coat with a stethoscope holding a smartphone, face not shown (stock photo, not Dr. Mark Farrugia)"><span class="badge-fictional">Fictional profile</span><h3>Dr. Mark Farrugia</h3><p class="role">Paediatrics</p><p>Child health, vaccinations and development checks.</p><p class="fee">Consultation: &euro;55</p><a href="#appointment" class="btn btn-small js-book-doctor" data-doctor="Dr. Mark Farrugia, Paediatrics">Book</a></article>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2>Services</h2>
+    <p class="lead">Fictional services for a demonstration centre. Prices and availability are examples only.</p>
+    <div class="grid grid-3 service-grid">
+      <article class="service-card"><img decoding="async" referrerpolicy="no-referrer" src="images/service-emergency.jpg" data-remote="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=700&q=80" width="700" height="480" loading="lazy" alt="Hospital building exterior with a glass facade under a blue sky"><div class="service-body"><h3>Emergency</h3><p>Urgent care desk open 24 hours, with ambulance coordination via 112.</p><a class="text-link" href="#appointment">Request an appointment</a></div></article>
+      <article class="service-card"><img decoding="async" referrerpolicy="no-referrer" src="images/service-cardiology.jpg" data-remote="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" width="700" height="480" loading="lazy" alt="Doctor holding X-ray films up to a light"><div class="service-body"><h3>Cardiology</h3><p>ECG, echocardiogram and stress testing in one visit.</p><a class="text-link" href="#appointment">Request an appointment</a></div></article>
+      <article class="service-card"><img decoding="async" referrerpolicy="no-referrer" src="images/service-neurology.jpg" data-remote="https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&w=700&q=80" width="700" height="480" loading="lazy" alt="Surgeon in mask and scrubs during an operation"><div class="service-body"><h3>Neurology</h3><p>Assessment, EEG and follow-up plans.</p><a class="text-link" href="#appointment">Request an appointment</a></div></article>
+      <article class="service-card"><img decoding="async" referrerpolicy="no-referrer" src="images/service-orthopaedics.jpg" data-remote="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=700&q=80" width="700" height="480" loading="lazy" alt="Operating room with surgical lights and equipment"><div class="service-body"><h3>Orthopaedics</h3><p>Imaging, injections and physiotherapy referrals.</p><a class="text-link" href="#appointment">Request an appointment</a></div></article>
+      <article class="service-card"><img decoding="async" referrerpolicy="no-referrer" src="images/service-paediatrics.jpg" data-remote="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" width="700" height="480" loading="lazy" alt="Overhead view of masked clinicians around an operating table"><div class="service-body"><h3>Paediatrics</h3><p>Check-ups and vaccinations in a child-friendly room.</p><a class="text-link" href="#appointment">Request an appointment</a></div></article>
+      <article class="service-card"><img decoding="async" referrerpolicy="no-referrer" src="images/service-laboratory.jpg" data-remote="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=700&q=80" width="700" height="480" loading="lazy" alt="Doctor in a surgical mask and glasses with a stethoscope"><div class="service-body"><h3>Diagnostic laboratory</h3><p>Blood tests, imaging and results shared the same day.</p><a class="text-link" href="#appointment">Request an appointment</a></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Is this a real medical centre?</summary><p>No. It is a student demonstration project. Doctors, prices, phone numbers and the address are fictional.</p></details>
+      <details><summary>Does the appointment form book a real visit?</summary><p>No. The form only checks your input in the browser and shows a message. Nothing is sent or saved.</p></details>
+      <details><summary>What should I do in a real emergency in Malta?</summary><p>Call 112 for emergency services. Do not use this website.</p></details>
+      <details><summary>Does the login page check real accounts?</summary><p>No. It only demonstrates form validation.</p></details>
+    <details><summary>Are the photographs real?</summary><p>They are stock photographs used for demonstration. People shown are not the named doctors. Sources are listed in IMAGE-CREDITS.md in the project folder.</p></details>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="gallery">
+    <h2>Around the centre</h2>
+    <p class="lead">Representative stock photography used for demonstration.</p>
+    <div class="grid grid-3 gallery">
+      <figure class="gallery-item"><img decoding="async" referrerpolicy="no-referrer" src="images/gallery-exterior.jpg" data-remote="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=700&q=80" width="700" height="520" loading="lazy" alt="Hospital building exterior under a blue sky"><figcaption>Hospital exterior</figcaption></figure>
+      <figure class="gallery-item"><img decoding="async" referrerpolicy="no-referrer" src="images/gallery-reception.jpg" data-remote="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80" width="700" height="520" loading="lazy" alt="Reception and nurses station counter with blue signage"><figcaption>Reception</figcaption></figure>
+      <figure class="gallery-item"><img decoding="async" referrerpolicy="no-referrer" src="images/gallery-doctors.jpg" data-remote="https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=700&q=80" width="700" height="520" loading="lazy" alt="Surgical team gathered around monitors in a dim theatre"><figcaption>Doctors working together</figcaption></figure>
+      <figure class="gallery-item"><img decoding="async" referrerpolicy="no-referrer" src="images/gallery-patient-room.jpg" data-remote="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=700&q=80" width="700" height="520" loading="lazy" alt="Hospital ward with beds and pink curtains"><figcaption>Patient room</figcaption></figure>
+      <figure class="gallery-item"><img decoding="async" referrerpolicy="no-referrer" src="images/gallery-equipment.jpg" data-remote="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" width="700" height="520" loading="lazy" alt="Laboratory benches with equipment and staff at work"><figcaption>Medical equipment</figcaption></figure>
+      <figure class="gallery-item"><img decoding="async" referrerpolicy="no-referrer" src="images/gallery-theatre.jpg" data-remote="https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=700&q=80" width="700" height="520" loading="lazy" alt="Surgeons in blue gowns operating in a theatre"><figcaption>Operating theatre</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section voices">
+    <blockquote class="testimonial">
+      <p>I was visiting from Sicily with a broken wrist. I was seen, scanned and treated in one morning, and the report was in Italian.</p>
+      <footer>Giulia R., visitor (fictional testimonial)</footer>
+    </blockquote>
+    <div class="newsletter">
+      <h2>Monthly health notes</h2>
+      <p>Seasonal advice from our doctors, once a month.</p>
+      <form id="newsletterForm" novalidate>
+        <label class="visually-hidden" for="newsletterEmail">Email address</label>
+        <div class="newsletter-row">
+          <input type="email" id="newsletterEmail" name="email" placeholder="Your email address" autocomplete="email">
+          <button type="submit" class="btn btn-red">Subscribe</button>
+        </div>
+        <small class="field-error" id="newsletterEmailError"></small>
+        <p class="demo-note">Demonstration only: nothing you type here is sent or stored.</p>
+        <p class="form-note" id="newsletterMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact us</h2>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p><i class="fas fa-location-dot"></i> Triq il-Port 24, Sliema SLM 1010, Malta (fictional)</p>
+        <p><i class="fas fa-phone"></i> Reception: +356 2000 0100</p>
+        <p><i class="fas fa-truck-medical"></i> In a real emergency call 112. This centre is fictional and cannot respond to emergencies.</p>
+        <p><i class="fas fa-envelope"></i> hello@maltamedical.example</p>
+        <p><i class="fas fa-clock"></i> Mon to Sat, 08:00 to 20:00</p>
+      </div>
+      <form id="contactForm" class="form" novalidate>
+        <label for="contactName">Name</label>
+        <input id="contactName" type="text"><small class="field-error" id="contactNameError"></small>
+        <label for="contactEmail">Email</label>
+        <input id="contactEmail" type="email"><small class="field-error" id="contactEmailError"></small>
+        <label for="contactSubject">Subject</label>
+        <input id="contactSubject" type="text"><small class="field-error" id="contactSubjectError"></small>
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" rows="4"></textarea><small class="field-error" id="contactMessageError"></small>
+        <p class="demo-note">Demonstration only: nothing you type here is sent or stored.</p>
+        <button type="submit" class="btn btn-red">Send message</button>
+        <p class="form-note" id="contactStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="appointment">
+    <h2>Book an appointment</h2>
+    <form id="appointmentForm" class="form form-narrow" novalidate>
+      <label for="patientName">Full name</label>
+      <input id="patientName" type="text"><small class="field-error" id="patientNameError"></small>
+      <label for="patientEmail">Email</label>
+      <input id="patientEmail" type="email"><small class="field-error" id="patientEmailError"></small>
+      <label for="patientPhone">Phone (Malta mobile or +356)</label>
+      <input id="patientPhone" type="tel" placeholder="9912 3456"><small class="field-error" id="patientPhoneError"></small>
+      <label for="patientDoctor">Specialist</label>
+      <select id="patientDoctor">
+        <option value="">Choose a specialist</option>
+        <option>Dr. Maria Camilleri, Cardiology</option>
+        <option>Dr. Joseph Borg, Neurology</option>
+        <option>Dr. Anna Vella, Orthopaedics</option>
+        <option>Dr. Mark Farrugia, Paediatrics</option>
+      </select><small class="field-error" id="patientDoctorError"></small>
+      <label for="patientDate">Preferred date</label>
+      <input id="patientDate" type="date"><small class="field-error" id="patientDateError"></small>
+      <label for="patientNote">Message (optional)</label>
+      <textarea id="patientNote" rows="3"></textarea>
+      <p class="demo-note">Demonstration only: nothing you type here is sent or stored.</p>
+      <button type="submit" class="btn btn-red">Request appointment</button>
+      <p class="form-note" id="appointmentStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><h3>Malta International Medical Centre</h3><p>Demonstration project. All people, numbers and addresses are fictional.</p></div>
+    <div><h4>Centre</h4><a href="#about">About</a><a href="#specialists">Specialists</a><a href="#services">Services</a></div>
+    <div><h4>Patients</h4><a href="#appointment">Book a visit</a><a href="LoginForm.html">Patient login</a><a href="#contact">Contact</a></div>
+    <div><h4>Visit</h4><p>Triq il-Port 24<br>Sliema SLM 1010, Malta</p></div>
+  </div>
+  <p class="footer-disclaimer"><strong>Fictional organisation.</strong> Malta International Medical Centre is a student demonstration project. Doctors, services, prices, testimonials, phone numbers, emails and the address are invented, and photographs are stock images. In a real emergency in Malta call 112.</p>
+  <p class="footer-bottom">&copy; 2026 Malta International Medical Centre (student demo)</p>
+</footer>
+
+<button type="button" class="to-top" id="toTopButton" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeInfoModal" aria-label="Close">&times;</button>
+    <h2 id="infoModalTitle">Visitor information</h2>
+    <ul class="modal-list">
+      <li><strong>Founded by:</strong> Dr. Elena Zammit (fictional)</li>
+      <li><strong>Opening hours:</strong> Mon to Sat, 08:00 to 20:00; urgent desk 24 hours</li>
+      <li><strong>Capacity:</strong> 40 beds, 6 day-surgery theatres (demo figures)</li>
+      <li><strong>Emergency:</strong> call 112 for ambulance services in Malta</li>
+      <li><strong>Parking:</strong> Underground car park, entrance on Triq il-Port</li>
+    </ul>
+    <p class="demo-note">All details above are fictional demonstration figures.</p>
+    <a href="#appointment" class="btn btn-red" id="modalBookLink">Book a visit</a>
+  </div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
