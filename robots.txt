@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+<<<<<<< HEAD
 Sitemap: https://ydvaakash2211-tech.github.io/medial-centre_project/sitemap.xml
+=======
+Sitemap: https://ydvaakash2211-tech.github.io/Website.github.io/sitemap.xml
+>>>>>>> origin/main

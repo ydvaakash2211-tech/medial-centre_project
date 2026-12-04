@@ -29,8 +29,13 @@ Automated tests ran in Node + jsdom (a simulated DOM, not a real browser). Full 
 | T20 | Responsiveness | Layout at 1024px (header breakpoint) | Same | | Pending | docs/screenshots/1024.png |
 | T21 | Responsiveness | Layout at 1366px | Same | | Pending | docs/screenshots/1366.png |
 | T22 | Compatibility | Chrome, Firefox, Edge, Safari | Same behaviour | | Pending | Manual |
+<<<<<<< HEAD
 | T23 | Performance | File sizes | Small static files | HTML 21.5 kB, CSS 11.3 kB, JS 12.1 kB (decimal kB) | Measured | wc -c |
 | T24 | Performance | Lighthouse performance score | Record the real score | Performance 78, Accessibility 100, Best Practices 96, SEO 100 (reported by the learner; attach the report) | Measured; performance below the 80+ target (NFR-03) | Lighthouse report |
+=======
+| T23 | Performance | File sizes | Small static files | HTML 20.7 KB, CSS 11.3 KB, JS 11.3 KB | Measured | wc -c |
+| T24 | Performance | Lighthouse performance score | Record the real score | | Pending | Lighthouse report |
+>>>>>>> origin/main
 | T25 | Performance | Images load (local or remote) | 17/17 load | | Pending | Open image-check.html (Live Server or GitHub Pages) and screenshot the result table |
 | T26 | Privacy | No data sent or stored by scripts | No network or storage calls; no form actions | None found | Pass (static code search) | grep of script.js and HTML |
 | T27 | Privacy | Demonstration notices on all four forms | Notice present | Present in code | Pass (static) | index.html, LoginForm.html |

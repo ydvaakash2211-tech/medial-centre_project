@@ -1,6 +1,10 @@
 # Test log
 
+<<<<<<< HEAD
 Run date: 2026-11-29. Environment: Node + jsdom (simulated DOM, not a real browser). Record who ran this and on which machine. TZ for tests: America/New_York.
+=======
+Run date: 2026-11-29. Environment: Node + jsdom (simulated DOM, not a real browser). TZ for tests: America/New_York.
+>>>>>>> origin/main
 
 ## Automated results
 
@@ -38,13 +42,21 @@ Summary: 26 pass, 0 fail, 1 open.
 
 ## Pending / not executed
 
+<<<<<<< HEAD
 - Responsive screenshots at 320/375/768/1024/1366px (to be run in a real browser)
+=======
+- Responsive screenshots at 320/375/768/1024/1366px (no browser available in this environment)
+>>>>>>> origin/main
 - Horizontal-scroll and overlap check in a real browser
 - Real keyboard/screen-reader testing of popup and drawer (jsdom only simulates events; CSS visibility of the closed drawer is untested)
 - Cross-browser testing (Chrome, Firefox, Safari, Edge)
 - Lighthouse performance / accessibility / SEO scores
 - Whether each Unsplash photo loads and matches its slot
 - Licensed local images and photographer credits (IMAGE-CREDITS.md)
+<<<<<<< HEAD
 - GitHub Pages deployment test (live site, sitemap.xml and robots.txt URLs, LoginForm.html and images/ uploaded)
+=======
+- GitHub Pages deployment test (live site, sitemap.xml and robots.txt URLs, GitHub repo currently lacks LoginForm.html and images/)
+>>>>>>> origin/main
 - Usability testing with real users
 - Colour-contrast audit

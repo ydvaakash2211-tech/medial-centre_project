@@ -22,7 +22,14 @@ Source: OTHM Level 4 Diploma in Information Technology (Q/N 610/1191/5), Web and
 | 4.4 | No evaluation, defects, retests | Defect log with fixes and retest status in docs/KPA-TEST-PLAN.md | Final evaluation against your requirements, after the manual tests |
 
 ## SEO features actually present in the code
+<<<<<<< HEAD
 `lang="en"`; unique `<title>`; meta description; Open Graph tags; one `<h1>` with ordered headings; semantic landmarks (`header`, `nav`, `main`, `section`, `footer`); alt text on all 17 images; descriptive link text; viewport meta tag; `loading="lazy"` and `decoding="async"` on images; width/height on images; FAQ content in `<details>`. Also added to the project files: canonical URL, `sitemap.xml`, `robots.txt` (written for https://ydvaakash2211-tech.github.io/medial-centre_project/), and `noindex` on the demo login page. These are not live until you upload them to GitHub, and I have not verified the live site. **Not implemented:** structured data, multiple content pages. Do not describe these as done.
 
 ## Measured facts (this build)
 index.html 21,507 bytes (21.5 kB); style.css 11,290 (11.3 kB); script.js 12,098 (12.1 kB); LoginForm.html 1,689. No `fetch`, `XMLHttpRequest`, `sendBeacon`, `localStorage`, `sessionStorage` or cookies in script.js; no form has an `action`. No `console.*` calls.
+=======
+`lang="en"`; unique `<title>`; meta description; Open Graph tags; one `<h1>` with ordered headings; semantic landmarks (`header`, `nav`, `main`, `section`, `footer`); alt text on all 17 images; descriptive link text; viewport meta tag; `loading="lazy"` and `decoding="async"` on images; width/height on images; FAQ content in `<details>`. Also added to the project files: canonical URL, `sitemap.xml`, `robots.txt` (written for https://ydvaakash2211-tech.github.io/Website.github.io/), and `noindex` on the demo login page. These are not live until you upload them to GitHub, and I have not verified the live site. **Not implemented:** structured data, multiple content pages. Do not describe these as done.
+
+## Measured facts (this build)
+index.html 20,679 bytes; style.css 11,290; script.js 11,267; LoginForm.html 1,595. No `fetch`, `XMLHttpRequest`, `sendBeacon`, `localStorage`, `sessionStorage` or cookies in script.js; no form has an `action`. No `console.*` calls.
+>>>>>>> origin/main

@@ -21,7 +21,11 @@ const imgs = [...html.matchAll(/<img [^>]*>/g)].map(m => m[0]);
 t('H3', 'Accessibility', 'Every image has alt text', imgs.every(i => /alt="[^"]+"/.test(i)), imgs.length + ' images');
 t('H4', 'SEO', 'Title, meta description, single h1', /<title>.+<\/title>/.test(html) && /name="description"/.test(html) && (html.match(/<h1/g) || []).length === 1, 'checked');
 t('H5', 'Files', 'Linked CSS/JS/login files exist', ['css/style.css', 'js/script.js', 'LoginForm.html'].every(f => fs.existsSync(path.join(root, f))), 'ok');
+<<<<<<< HEAD
 const BASE = 'https://ydvaakash2211-tech.github.io/medial-centre_project/';
+=======
+const BASE = 'https://ydvaakash2211-tech.github.io/Website.github.io/';
+>>>>>>> origin/main
 t('S1', 'SEO', 'Canonical URL, sitemap.xml and robots.txt present and consistent', html.includes('rel="canonical" href="' + BASE + '"') && fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').includes('<loc>' + BASE + '</loc>') && fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes(BASE + 'sitemap.xml') && /noindex/.test(login), 'files checked locally; NOT verified on the live site');
 const fict = (html.match(/class="badge-fictional">Fictional profile</g) || []).length;
 t('C1', 'Content', 'Fictional labelling: banner, 4 doctor badges, hero note, footer disclaimer', /demo-banner/.test(html) && fict === 4 && /hero-note/.test(html) && /footer-disclaimer/.test(html), fict + ' doctor badges');
@@ -87,8 +91,13 @@ const lw = load('LoginForm.html'), L = i => lw.document.getElementById(i);
 L('loginEmail').value = 'x'; L('loginPassword').value = '1'; L('loginForm').dispatchEvent(new lw.Event('submit', { cancelable: true }));
 t('F10', 'Forms', 'Login: invalid input shows both errors', L('loginEmailError').classList.contains('is-visible') && L('loginPasswordError').classList.contains('is-visible'), 'both visible');
 
+<<<<<<< HEAD
 const pending = ['Responsive screenshots at 320/375/768/1024/1366px (to be run in a real browser)', 'Horizontal-scroll and overlap check in a real browser', 'Real keyboard/screen-reader testing of popup and drawer (jsdom only simulates events; CSS visibility of the closed drawer is untested)', 'Cross-browser testing (Chrome, Firefox, Safari, Edge)', 'Lighthouse performance / accessibility / SEO scores', 'Whether each Unsplash photo loads and matches its slot', 'Licensed local images and photographer credits (IMAGE-CREDITS.md)', 'GitHub Pages deployment test (live site, sitemap.xml and robots.txt URLs, LoginForm.html and images/ uploaded)', 'Usability testing with real users', 'Colour-contrast audit'];
 let out = `# Test log\n\nRun date: ${new Date().toISOString().slice(0, 10)}. Environment: Node + jsdom (simulated DOM, not a real browser). Record who ran this and on which machine. TZ for tests: America/New_York.\n\n## Automated results\n\n| ID | Area | Test | Status | Actual result |\n|---|---|---|---|---|\n`;
+=======
+const pending = ['Responsive screenshots at 320/375/768/1024/1366px (no browser available in this environment)', 'Horizontal-scroll and overlap check in a real browser', 'Real keyboard/screen-reader testing of popup and drawer (jsdom only simulates events; CSS visibility of the closed drawer is untested)', 'Cross-browser testing (Chrome, Firefox, Safari, Edge)', 'Lighthouse performance / accessibility / SEO scores', 'Whether each Unsplash photo loads and matches its slot', 'Licensed local images and photographer credits (IMAGE-CREDITS.md)', 'GitHub Pages deployment test (live site, sitemap.xml and robots.txt URLs, GitHub repo currently lacks LoginForm.html and images/)', 'Usability testing with real users', 'Colour-contrast audit'];
+let out = `# Test log\n\nRun date: ${new Date().toISOString().slice(0, 10)}. Environment: Node + jsdom (simulated DOM, not a real browser). TZ for tests: America/New_York.\n\n## Automated results\n\n| ID | Area | Test | Status | Actual result |\n|---|---|---|---|---|\n`;
+>>>>>>> origin/main
 res.forEach(r => out += `| ${r.id} | ${r.area} | ${r.desc} | ${r.status} | ${String(r.actual).replace(/\|/g, '/')} |\n`);
 out += `\nSummary: ${res.filter(r => r.status === 'Pass').length} pass, ${res.filter(r => r.status === 'FAIL').length} fail, ${res.filter(r => r.status === 'OPEN').length} open.\n\n## Pending / not executed\n\n` + pending.map(p => '- ' + p).join('\n') + '\n';
 fs.writeFileSync(path.join(__dirname, 'TEST-LOG.md'), out); console.log(out);
