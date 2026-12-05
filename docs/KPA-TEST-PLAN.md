@@ -30,7 +30,7 @@ Automated tests ran in Node + jsdom (a simulated DOM, not a real browser). Full 
 | T21 | Responsiveness | Layout at 1366px | Same | No horizontal scrolling or overlapping content reported (user-reported) | Pass (manual, user-reported) | Screenshot to attach |
 | T22 | Compatibility | Chrome, Firefox, Edge, Safari | Same behaviour | Checked in Edge, Firefox and Safari; Chrome used for other manual tests; versions not recorded (user-reported) | Pass (user-reported); version details missing | Versions to record |
 | T23 | Performance | File sizes | Small static files | HTML 21.5 kB, CSS 11.3 kB, JS 12.1 kB (decimal kB) | Measured | wc -c |
-| T24 | Performance | Lighthouse scores | Record the real scores | Accessibility 100, Best Practices 96, SEO 100. Performance recorded as both 78 and 99 in the learner's log: CONFIRM from the report | To confirm | Lighthouse report |
+| T24 | Performance | Lighthouse scores | Mobile targets: Performance 80+, Accessibility 90+ (NFR-03) | Mobile mode, live website, 5 Dec 2026: Performance 95, Accessibility 100, Best Practices 96, SEO 100 (user-reported). Earlier desktop run: Accessibility 100, Best Practices 96, SEO 100; performance recorded as 78 or 99, to confirm | Pass (user-reported); mobile targets met | Lighthouse screenshot to attach |
 | T25 | Performance | Images load from Unsplash links | 17/17 load | All 17 loaded in image-check.html (user-reported; checked before the images were switched to direct Unsplash links, so re-run) | Pass (user-reported); re-run needed | image-check.html screenshot |
 | T26 | Privacy | No data sent or stored by scripts | No network or storage calls; no form actions | None found | Pass (static code search) | grep of script.js and HTML |
 | T27 | Privacy | Demonstration notices on all four forms | Notice present | Confirmed on contact, appointment, newsletter and login forms (user-reported; also present in code) | Pass (manual, user-reported) | Screenshots to attach |
@@ -58,6 +58,7 @@ Defects found in the previous version of this project by code review, with fixes
 | DEF-09 | Images only from remote links, no licence register | Unsplash links kept as the default source; IMAGE-CREDITS.md register created; fallback placeholder added | Partly fixed; photographer and source records Open (T29) |
 | DEF-10 | Header could crowd between 901 and 1024px (suspected from code) | Breakpoint moved to 1024px | Pass at 1024px only (T20, user-reported); 901 to 1023px not tested |
 | DEF-11 | Image alt text and gallery photos did not match what the photos actually show (found by comparing the PDF screenshots) | Alt text rewritten to describe each photo; gallery photos re-assigned to matching captions | Alt text Pass (T16). Poor-fit photos still OPEN: see IMAGE-CREDITS.md |
+| DEF-12 | Blue text colour (--sea #1e78b4) on the pale tint gave 4.23:1, below the 4.5:1 AA minimum for normal text (found by contrast calculation) | --sea set to #1b6f9f (4.87:1 on the pale tint, 5.50:1 on white) | Pass: four combinations checked with WebAIM (T15, user-reported); css/style.css checked on 5 Dec 2026 (learner-reported) |
 
 ## Remaining limitations (for AC4.4)
 Manual and browser tests above are pending; no real-user testing; stock photos unverified for licence and subject; single-page site; no backend, so forms are demonstrations only.
